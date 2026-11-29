@@ -1,0 +1,9 @@
+# Netlify redirects. "!" forces the rule even though the old file still exists.
+# Old pages merged into Event Venues: permanent (301) redirects pass their ranking on.
+/weddings         /event-venues#weddings    301!
+/weddings.html    /event-venues#weddings    301!
+/birthdays        /event-venues#birthdays   301!
+/birthdays.html   /event-venues#birthdays   301!
+/home             /                         301!
+/home.html        /                         301!
+/Home.html        /                         301!

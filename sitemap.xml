@@ -2,38 +2,30 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
         <loc>https://www.levohotel.com/</loc>
-        <lastmod>2026-11-25T00:00:00+08:00</lastmod>
+        <lastmod>2026-11-29T00:00:00+08:00</lastmod>
     </url>
     <url>
-        <loc>https://www.levohotel.com/contact.html</loc>
-        <lastmod>2026-11-25T00:00:00+08:00</lastmod>
+        <loc>https://www.levohotel.com/contact</loc>
+        <lastmod>2026-11-29T00:00:00+08:00</lastmod>
     </url>
     <url>
-        <loc>https://www.levohotel.com/event-venues.html</loc>
-        <lastmod>2026-11-25T00:00:00+08:00</lastmod>
+        <loc>https://www.levohotel.com/event-venues</loc>
+        <lastmod>2026-11-29T00:00:00+08:00</lastmod>
     </url>
     <url>
-        <loc>https://www.levohotel.com/review.html</loc>
-        <lastmod>2023-12-24T18:25:28-05:00</lastmod>
+        <loc>https://www.levohotel.com/gallery</loc>
+        <lastmod>2026-11-29T00:00:00+08:00</lastmod>
     </url>
     <url>
-        <loc>https://www.levohotel.com/gallery.html</loc>
-        <lastmod>2026-11-25T00:00:00+08:00</lastmod>
+        <loc>https://www.levohotel.com/rooms</loc>
+        <lastmod>2026-11-29T00:00:00+08:00</lastmod>
     </url>
     <url>
-        <loc>https://www.levohotel.com/weddings.html</loc>
-        <lastmod>2026-11-25T00:00:00+08:00</lastmod>
+        <loc>https://www.levohotel.com/amenities</loc>
+        <lastmod>2026-11-29T00:00:00+08:00</lastmod>
     </url>
     <url>
-        <loc>https://www.levohotel.com/birthdays.html</loc>
-        <lastmod>2026-11-25T00:00:00+08:00</lastmod>
-    </url>
-    <url>
-        <loc>https://www.levohotel.com/rooms.html</loc>
-        <lastmod>2026-11-25T00:00:00+08:00</lastmod>
-    </url>
-    <url>
-        <loc>https://www.levohotel.com/amenities.html</loc>
-        <lastmod>2026-11-25T00:00:00+08:00</lastmod>
+        <loc>https://www.levohotel.com/private-rooms</loc>
+        <lastmod>2026-11-29T00:00:00+08:00</lastmod>
     </url>
 </urlset>
