@@ -547,7 +547,6 @@ def page_index():
   <div class="wrap-wide">
     <div class="section-head">
       <h2 class="mega reveal">Eat &amp; <em>Drink</em></h2>
-      <p class="reveal">Two places to eat under one roof: modern Chinese at Jia, and coffee and all-day bites at Elcazo. Open to guests and locals, with delivery straight to your room.</p>
     </div>
     <div class="dine-grid">
       <article class="dine-card reveal">
