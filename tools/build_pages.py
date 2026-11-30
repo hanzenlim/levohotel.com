@@ -259,9 +259,9 @@ def head(p):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{FONTS}">
-<link rel="stylesheet" href="assets/levo.css?v=20261129l">
+<link rel="stylesheet" href="assets/levo.css?v=20261130a">
 {pre}<script>document.documentElement.classList.add('js');setTimeout(function(){{var d=document.documentElement;if(!d.classList.contains('js-ready'))d.classList.remove('js')}},2500);</script>
-<script src="assets/levo.js?v=20261129l" defer></script>
+<script src="assets/levo.js?v=20261130a" defer></script>
 {ld_html}
 {GTM_HEAD}
 </head>"""
@@ -294,6 +294,7 @@ def header(active):
 <div class="mobile-bar">
   <a class="book-now" href="{BOOK}" target="_blank" rel="noopener">Book a room</a>
   <a class="chat-icon" href="{MESSENGER}" target="_blank" rel="noopener" aria-label="Chat on Messenger">{img("images/3670232.png", "", lazy=False)}</a>
+  <a class="chat-icon" href="{VIBER}" aria-label="Chat on Viber">{img("images/3955059.png", "", lazy=False)}</a>
   <a class="chat-icon" href="{WHATSAPP}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">{img("images/3670051.png", "", lazy=False)}</a>
 </div>
 <main id="main">"""
