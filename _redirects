@@ -7,3 +7,20 @@
 /home             /                         301!
 /home.html        /                         301!
 /Home.html        /                         301!
+
+# Old placeholder blog (removed): send any indexed URLs home instead of 404.
+/blog     /     301!
+/blog/*   /     301!
+
+# Old Nicepage pages (removed): send visitors and Google to the matching new page.
+/venues                /event-venues   301!
+/venues.html           /event-venues   301!
+/venues/*              /event-venues   301!
+/event-spaces          /event-venues   301!
+/event-spaces.html     /event-venues   301!
+/thank-you-page        /               301!
+/thank-you-page.html   /               301!
+
+# "Leave a review" link (footer, and possibly printed QR codes): go to the Google review form.
+/review                https://g.page/r/CVkphK3ddZRREBM/review   302!
+/review.html           https://g.page/r/CVkphK3ddZRREBM/review   302!

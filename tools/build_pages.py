@@ -220,9 +220,9 @@ HOTEL_LD = {
                                  "Alfresco patio", "24/7 front desk", "KTV rooms", "Game room", "Spa services"]],
 }
 
-NAV = [("./", "Home"), ("rooms.html", "Rooms"), ("./#dining", "Eat &amp; Drink"),
-       ("event-venues.html", "Event Venues"), ("private-rooms.html", "Private Rooms/KTV"),
-       ("gallery.html", "Gallery"), ("contact.html", "Contact")]
+NAV = [("./", "Home"), ("/rooms", "Rooms"), ("./#dining", "Eat &amp; Drink"),
+       ("/event-venues", "Event Venues"), ("/private-rooms", "Private Rooms/KTV"),
+       ("/gallery", "Gallery"), ("/contact", "Contact")]
 
 
 def head(p):
@@ -269,7 +269,7 @@ def head(p):
 
 def header(active):
     links = "\n".join(
-        f'      <a href="{h}"' + (' aria-current="page"' if h == active or (h == "./" and active == "index.html") else "") + f">{t}</a>" for h, t in NAV)
+        f'      <a href="{h}"' + (' aria-current="page"' if h == "/" + active.removesuffix(".html") or (h == "./" and active == "index.html") else "") + f">{t}</a>" for h, t in NAV)
     return f"""<body>
 {GTM_BODY}
 <a class="skip-link" href="#main">Skip to content</a>
@@ -327,15 +327,15 @@ FOOTER = f"""</main>
         <h2>Explore</h2>
         <ul>
           <li><a href="{BOOK}" target="_blank" rel="noopener">Book now</a></li>
-          <li><a href="rooms.html">Rooms &amp; suites</a></li>
-          <li><a href="amenities.html">Amenities</a></li>
-          <li><a href="event-venues.html">Event venues</a></li>
-          <li><a href="event-venues.html#weddings">Weddings</a></li>
-          <li><a href="event-venues.html#birthdays">Birthdays</a></li>
-          <li><a href="private-rooms.html">Private rooms/KTV</a></li>
-          <li><a href="gallery.html">Gallery</a></li>
-          <li><a href="contact.html">Contact us</a></li>
-          <li><a href="review.html">Leave a review</a></li>
+          <li><a href="/rooms">Rooms &amp; suites</a></li>
+          <li><a href="/amenities">Amenities</a></li>
+          <li><a href="/event-venues">Event venues</a></li>
+          <li><a href="/event-venues#weddings">Weddings</a></li>
+          <li><a href="/event-venues#birthdays">Birthdays</a></li>
+          <li><a href="/private-rooms">Private rooms/KTV</a></li>
+          <li><a href="/gallery">Gallery</a></li>
+          <li><a href="/contact">Contact us</a></li>
+          <li><a href="/review">Leave a review</a></li>
         </ul>
       </div>
     </div>
@@ -501,7 +501,7 @@ def page_index():
              desc="Levo Hotel in Urdaneta City, Pangasinan - Hotel, Events venue, Conference hall,  KTV/karaoke, Coffee shop,",
              keywords="Best hotel in Urdaneta, Luxury hotel in Pangasinan, Urdaneta business hotel, hotel near philippine urdaneta temple, hotel near SM City Urdaneta Central",
              ld=[HOTEL_LD], preload="images/levo-exterior-compress.jpg")
-    cards = "\n".join(f"""      <a class="room-card reveal" href="rooms.html#{r['id']}">
+    cards = "\n".join(f"""      <a class="room-card reveal" href="/rooms#{r['id']}">
         <div class="media">{img(r['imgs'][0][0], r['imgs'][0][1])}</div>
         <h3>{r['name']}</h3>
         <p class="spec">{r['bed']} · {r['size']} · Sleeps {r['sleeps']}</p>
@@ -540,7 +540,7 @@ def page_index():
     <div class="room-grid">
 {cards}
     </div>
-    <p class="center mt-2"><a class="cta-link" href="rooms.html">View all rooms &amp; rates</a></p>
+    <p class="center mt-2"><a class="cta-link" href="/rooms">View all rooms &amp; rates</a></p>
   </div>
 </section>
 
@@ -578,7 +578,7 @@ def page_index():
          f'''      <span class="eyebrow">Weddings · Birthdays · Meetings · KTV</span>
       <p class="lede">Big days deserve a big room.</p>
       <p>Our ballroom brings timeless elegance and modern luxury to weddings, debuts, birthdays and corporate gatherings, with private KTV rooms and meeting spaces for the smaller moments.</p>
-      <a class="cta-link" href="event-venues.html">Explore event venues</a>''', hid="events")}
+      <a class="cta-link" href="/event-venues">Explore event venues</a>''', hid="events")}
 
 <section class="section" id="amenities">
   <div class="wrap">
@@ -587,7 +587,7 @@ def page_index():
       <p class="reveal">Everything you need for a comfortable stay, whether you're in town for business, a celebration or a pilgrimage.</p>
     </div>
     {amenity_cols()}
-    <p class="cta-row mt-3 reveal"><a class="btn" href="amenities.html">See all amenities</a></p>
+    <p class="cta-row mt-3 reveal"><a class="btn" href="/amenities">See all amenities</a></p>
   </div>
 </section>
 
@@ -655,7 +655,7 @@ def page_rooms():
       <p class="reveal">Included with every stay at Levo Hotel.</p>
     </div>
     {amenity_cols()}
-    <p class="cta-row mt-3 reveal"><a class="btn" href="amenities.html">See all amenities</a></p>
+    <p class="cta-row mt-3 reveal"><a class="btn" href="/amenities">See all amenities</a></p>
   </div>
 </section>
 """ + cta_strip("Ready to <em>stay?</em>", "Book direct on our website for guaranteed lowest rates, or message our front desk for group and long-stay inquiries.")
@@ -735,7 +735,7 @@ def page_event_venues():
       <ul class="amenity-list ktv-includes">
 {includes}
       </ul>
-      <a class="btn" href="private-rooms.html">Explore private rooms/KTV</a>''', hid="ktv", extra_cls="feature--compact")}
+      <a class="btn" href="/private-rooms">Explore private rooms/KTV</a>''', hid="ktv", extra_cls="feature--compact")}
 
 <section class="section section--compact" id="gallery">
   <div class="wrap">
@@ -862,12 +862,12 @@ def redirect_page(fname, title, target, canonical, msg):
 
 
 def page_weddings_redirect():
-    redirect_page("weddings.html", "Weddings | Levo Hotel Urdaneta, Pangasinan", "event-venues.html#weddings",
+    redirect_page("weddings.html", "Weddings | Levo Hotel Urdaneta, Pangasinan", "/event-venues#weddings",
                   "event-venues.html", "Weddings at Levo Hotel have moved to our")
 
 
 def page_birthdays_redirect():
-    redirect_page("birthdays.html", "Birthdays | Levo Hotel Urdaneta, Pangasinan", "event-venues.html#birthdays",
+    redirect_page("birthdays.html", "Birthdays | Levo Hotel Urdaneta, Pangasinan", "/event-venues#birthdays",
                   "event-venues.html", "Birthdays at Levo Hotel have moved to our")
 
 
@@ -901,7 +901,7 @@ def page_gallery():
     body = page_hero("Gallery",
                      "<p class=\"lede\">A look around Levo Hotel.</p><p>Rooms, food, celebrations and views from the tallest building in Urdaneta City. Tap any photo to view it larger.</p>",
                      '<nav class="room-index" aria-label="Gallery sections"><a href="#rooms">Rooms</a><a href="#weddings">Weddings</a><a href="#birthdays">Birthdays</a></nav>') + \
-        sec("rooms", "Rooms &amp; Suites", "Modern rooms with warm wood, crisp linens and big windows.", ROOM_PHOTOS, '<a class="cta-link" href="rooms.html">View rooms &amp; rates</a>') + \
+        sec("rooms", "Rooms &amp; Suites", "Modern rooms with warm wood, crisp linens and big windows.", ROOM_PHOTOS, '<a class="cta-link" href="/rooms">View rooms &amp; rates</a>') + \
         canva_sec("weddings", "Wedding Gallery", "Timeless celebrations in our ballroom.", CANVA_WED, "Levo Hotel wedding photo gallery slideshow", " panel-bg") + \
         canva_sec("birthdays", "Birthday Gallery", "Themed parties for every age.", CANVA_BDAY, "Levo Hotel birthday party photo gallery slideshow") + \
         cta_strip("See it in <em>person</em>", "Book direct for guaranteed lowest rates.")
